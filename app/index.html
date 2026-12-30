@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d97706" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <title>PaySentry — SMB B2B 3-Way Match & Invoice Fraud Firewall</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="192" height="192" rx="40" fill="#1e293b" stroke="#fbbf24" stroke-width="8"/>
+          <path d="M70 100L88 118L124 74" fill="none" stroke="#fde68a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">Pay<span>Sentry</span></div>
+          <div class="brand-sub">Team ZeroFault &bull; Pre-Payment B2B AP Fraud Firewall</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill-ok">&#128274; Zero-Cloud &bull; Offline PWA</span>
+        <span class="pill-mode">8-Rule 3-Way Match Engine</span>
+        <button id="btnInstall" class="pill-install hidden">&#11015; Install App</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Block fake invoices &amp; bank hijacks <span>before the wire leaves.</span></h1>
+        <p class="hero-copy">
+          Deterministic 3-way match (<strong>PO &harr; Goods Receipt &harr; Invoice &harr; Vendor Master</strong>) built for SMB finance teams—catching BEC bank swaps, duplicate runs, short-ships, GST math errors, and split approvals in milliseconds.
+        </p>
+      </div>
+      <div>
+        <div class="kicker">Choose AP Audit Case</div>
+        <div class="case-btns">
+          <button id="btnC1" class="case-btn active">
+            <strong>BEC Bank Hijack + Overbill</strong>
+            <span>PAY-4092</span>
+          </button>
+          <button id="btnC2" class="case-btn">
+            <strong>Duplicate &amp; Split Structuring</strong>
+            <span>PAY-4115</span>
+          </button>
+          <button id="btnC3" class="case-btn">
+            <strong>Clean 3-Way Match</strong>
+            <span>PAY-4200</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <div class="card score-card">
+        <div class="kicker muted-k">Payment Safety Score</div>
+        <div class="ring-wrap">
+          <svg width="138" height="138" viewBox="0 0 138 138">
+            <circle cx="69" cy="69" r="56" stroke="#e2e8f0" stroke-width="13" fill="none"/>
+            <circle id="scoreArc" cx="69" cy="69" r="56" stroke="#e11d48" stroke-width="13" fill="none"
+              stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="200" transform="rotate(-90 69 69)"/>
+          </svg>
+          <div class="ring-center">
+            <div id="scoreVal" class="score-num">0</div>
+            <div class="score-den">/ 100</div>
+          </div>
+        </div>
+        <div id="scoreBand" class="band-pill">PAYMENT BLOCKED</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="caseTitle">PAY-4092</h2>
+            <p id="caseDesc" class="muted"></p>
+          </div>
+          <span id="caseIdChip" class="id-chip mono">PAY-4092</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kv" id="kvTotal">₹0</div><div class="kl">Invoice Total</div></div>
+          <div class="kpi warn"><div class="kv" id="kvLeakage">₹0</div><div class="kl">Potential Leakage Flagged</div></div>
+          <div class="kpi"><div class="kv" id="kvHits">0</div><div class="kl">Rules Triggered (P1–P8)</div></div>
+          <div class="kpi"><div class="kv" id="kvVendor">—</div><div class="kl">Vendor Master Bank</div></div>
+        </div>
+        <div class="action-row">
+          <button id="btnMemo" class="btn-primary">&#8595; Export CFO Pre-Payment Audit Memo (PDF)</button>
+          <button id="btnReset" class="btn-ghost hidden">&#8634; Reset Resolutions</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Deterministic 3-Way Match Matrix (8 / 8 Rules Accounted For)</h2>
+          <p class="muted">Zero black-box guesses—every hold traces directly to PO, GRN, Ledger, or Vendor Master data.</p>
+        </div>
+        <span id="matrixChip" class="matrix-chip mono"></span>
+      </div>
+      <div id="rulesGrid" class="rules-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Flagged Anomalies &amp; Evidence Diff</h2>
+          <p class="muted">Click “Mark Resolved” to simulate AP/CFO remediation before releasing payment.</p>
+        </div>
+      </div>
+      <div id="findingsList" class="findings-list"></div>
+    </section>
+
+    <footer class="footer">
+      <strong>Scope Notice:</strong> PaySentry is a deterministic AP control prototype built with synthetic B2B invoice data. Always complete out-of-band vendor verification before approving bank changes or disbursements. &bull; <strong>Team ZeroFault</strong> (Aditya Poste, Central University of Jammu)
+    </footer>
+  </main>
+
+  <script src="data/cases.js"></script>
+  <script src="engine/audit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

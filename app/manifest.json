@@ -1,0 +1,18 @@
+{
+  "name": "PaySentry — B2B Invoice Fraud & 3-Way Match Firewall",
+  "short_name": "PaySentry",
+  "description": "Pre-payment 3-way match (PO ↔ GRN ↔ Invoice) & vendor bank verification firewall for SMB accounts payable teams.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
