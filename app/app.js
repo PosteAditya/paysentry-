@@ -20,7 +20,7 @@
     const resolvedCount = base.findings.length - active.length;
     const totalPenalty = active.reduce((s, f) => s + f.penalty, 0);
     const safetyScore = Math.max(0, 100 - totalPenalty);
-    const leakageBlocked = active.reduce((s, f) => s + f.leakage, 0);
+    const leakageBlocked = Math.min(base.totalInvoice, active.reduce((s, f) => s + f.leakage, 0));
 
     let band = "SAFE TO PAY";
     let bandColor = "emerald";
